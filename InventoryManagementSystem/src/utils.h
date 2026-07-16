@@ -2,11 +2,14 @@
 #define UTILS_H
 
 #include <iostream>
+#include <fstream>
 #include <ctime>
+#include <string>
+#include <cstring>
 
 using namespace std;
 
-void clearScreen() {
+inline void clearScreen() {
     #ifdef _WIN32
         system("cls");
     #else
@@ -14,19 +17,19 @@ void clearScreen() {
     #endif
 }
 
-void pause() {
+inline void pause() {
     cout << "\nPress Enter to continue...";
     cin.get();
 }
 
-void printLine(int length = 50) {
+inline void printLine(int length = 50) {
     for (int i = 0; i < length; i++) {
         cout << "=";
     }
     cout << endl;
 }
 
-void printBorder() {
+inline void printBorder() {
     cout << "\n";
     for (int i = 0; i < 50; i++) {
         cout << "*";
@@ -34,7 +37,7 @@ void printBorder() {
     cout << endl;
 }
 
-string getCurrentDateTime() {
+inline string getCurrentDateTime() {
     time_t now = time(0);
     char* dt = ctime(&now);
     string dateTime = dt;
